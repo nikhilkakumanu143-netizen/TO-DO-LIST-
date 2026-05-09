@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:
+    radial-gradient(circle at top left,#1e3a8a,#0f172a 40%),
+    radial-gradient(circle at bottom right,#7c3aed,#111827 40%);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  color:white;
+}
+
+.container{
+  width:90%;
+  max-width:700px;
+  min-height:80vh;
+
+  background:rgba(17,24,39,0.75);
+
+  border:1px solid rgba(255,255,255,0.1);
+
+  backdrop-filter:blur(18px);
+
+  border-radius:28px;
+
+  padding:35px;
+
+  box-shadow:
+    0 10px 40px rgba(0,0,0,0.5),
+    0 0 25px rgba(124,58,237,0.3);
+
+  animation:fadeIn 0.5s ease;
+}
+
+h1{
+  text-align:center;
+  font-size:4rem;
+  margin-bottom:35px;
+  font-weight:700;
+
+  background:linear-gradient(to right,#60a5fa,#a78bfa,#f472b6);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.task-form{
+  display:flex;
+  gap:15px;
+  margin-bottom:30px;
+}
+
+.task-form input{
+  flex:1;
+  padding:18px;
+  border:none;
+  outline:none;
+  border-radius:16px;
+
+  background:#1f2937;
+  color:white;
+
+  font-size:16px;
+
+  border:1px solid transparent;
+
+  transition:0.3s;
+}
+
+.task-form input:focus{
+  border:1px solid #8b5cf6;
+  box-shadow:0 0 10px rgba(139,92,246,0.5);
+}
+
+.task-form button{
+  padding:16px 25px;
+
+  border:none;
+  border-radius:16px;
+
+  background:linear-gradient(135deg,#8b5cf6,#6366f1);
+
+  color:white;
+  font-weight:600;
+  font-size:15px;
+
+  cursor:pointer;
+
+  transition:0.3s;
+}
+
+.task-form button:hover{
+  transform:translateY(-3px) scale(1.05);
+  box-shadow:0 8px 20px rgba(139,92,246,0.4);
+}
+
+.filters{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-bottom:30px;
+  flex-wrap:wrap;
+}
+
+.filters button{
+  padding:12px 20px;
+
+  border:none;
+  border-radius:30px;
+
+  background:#1f2937;
+  color:#d1d5db;
+
+  cursor:pointer;
+  transition:0.3s;
+
+  font-weight:500;
+}
+
+.filters button:hover{
+  background:#8b5cf6;
+  color:white;
+  transform:scale(1.05);
+}
+
+.task-item{
+  display:flex;
+  align-items:center;
+  gap:15px;
+
+  background:#1f2937;
+
+  padding:18px;
+  border-radius:18px;
+
+  margin-bottom:18px;
+
+  border:1px solid rgba(255,255,255,0.05);
+
+  transition:0.3s;
+}
+
+.task-item:hover{
+  transform:translateY(-2px);
+  box-shadow:0 5px 20px rgba(0,0,0,0.3);
+}
+
+.task-item span{
+  flex:1;
+  font-size:17px;
+  color:#f3f4f6;
+}
+
+.completed{
+  text-decoration:line-through;
+  opacity:0.5;
+}
+
+.task-item input[type="checkbox"]{
+  width:22px;
+  height:22px;
+  accent-color:#8b5cf6;
+  cursor:pointer;
+}
+
+.task-item button{
+  border:none;
+  padding:10px 15px;
+  border-radius:12px;
+
+  color:white;
+  cursor:pointer;
+
+  transition:0.3s;
+
+  font-weight:500;
+}
+
+.task-item button:hover{
+  transform:scale(1.05);
+}
+
+.task-item button:nth-child(3){
+  background:#3b82f6;
+}
+
+.task-item button:nth-child(3):hover{
+  box-shadow:0 5px 15px rgba(59,130,246,0.4);
+}
+
+.task-item button:last-child{
+  background:#ef4444;
+}
+
+.task-item button:last-child:hover{
+  box-shadow:0 5px 15px rgba(239,68,68,0.4);
+}
+
+.task-item input[type="text"]{
+  flex:1;
+
+  padding:12px;
+
+  border:none;
+  outline:none;
+
+  border-radius:12px;
+
+  background:#111827;
+  color:white;
+}
+
+::-webkit-scrollbar{
+  width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#8b5cf6;
+  border-radius:20px;
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@media(max-width:768px){
+
+  .container{
+    width:95%;
+    padding:25px;
+    min-height:auto;
+  }
+
+  h1{
+    font-size:2.5rem;
+  }
+
+  .task-form{
+    flex-direction:column;
+  }
+
+  .task-form button{
+    width:100%;
+  }
+
+  .task-item{
+    flex-wrap:wrap;
+  }
+
+  .task-item button{
+    flex:1;
+  }
+}
